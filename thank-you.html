@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're in — The Last Wish Frequency</title>
+<meta name="description" content="Your access is ready. Open your delivery page.">
+<meta property="og:title" content="You're in — The Last Wish Frequency">
+<meta property="og:description" content="Your access is ready. Open your delivery page.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* The Last Wish Frequency — folha de estilo do funil */
+:root{
+  --ink:#0b0d14;
+  --ink-2:#12151f;
+  --ink-3:#1a1e2c;
+  --gold:#c39b4e;
+  --gold-2:#e0c07a;
+  --paper:#f6f3ec;
+  --muted:#8f92a6;
+  --muted-2:#6b6e80;
+  --line:rgba(195,155,78,.22);
+  --green:#2f6b4f;
+  --red:#b4453a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:'Inter','Helvetica Neue',Arial,sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.wrap-wide{max-width:1060px;margin:0 auto;padding:0 22px}
+.center{text-align:center}
+.mono{font-variant-numeric:tabular-nums}
+
+/* barra superior */
+.topbar{
+  background:linear-gradient(90deg,#160f08,#2a1c0c,#160f08);
+  border-bottom:1px solid var(--line);
+  padding:11px 0;text-align:center;
+  font-size:12px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--gold-2);font-weight:600;
+}
+.topbar b{color:#fff}
+
+/* tipografia */
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,5.4vw,52px);
+   line-height:1.13;font-weight:600;letter-spacing:-.5px}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3.6vw,34px);
+   line-height:1.22;font-weight:600;margin-bottom:14px}
+h3{font-size:19px;font-weight:700;line-height:1.35;margin-bottom:8px}
+p{color:#c8cad6}
+.lead{font-size:clamp(16px,2.1vw,19px);color:#b9bccb;line-height:1.62}
+.eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+         color:var(--gold);font-weight:700;margin-bottom:14px}
+.hl{color:var(--gold-2);font-weight:600}
+.dim{color:var(--muted);font-size:14px}
+
+/* seções */
+section{padding:clamp(46px,7vw,84px) 0;position:relative}
+.alt{background:var(--ink-2)}
+.alt-3{background:var(--ink-3)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);border:0}
+
+/* botões */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(180deg,#d8b169,#b8893c);
+  color:#160f05;font-weight:800;font-size:clamp(15px,2.1vw,17.5px);
+  padding:19px 42px;border:0;border-radius:60px;cursor:pointer;
+  text-decoration:none;letter-spacing:.02em;
+  box-shadow:0 10px 30px rgba(195,155,78,.28),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .16s ease,box-shadow .16s ease;
+  font-family:inherit;line-height:1.25;text-align:center;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 42px rgba(195,155,78,.4),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn:active{transform:translateY(0)}
+.btn-block{display:flex;width:100%}
+.btn-sm{padding:13px 26px;font-size:14.5px}
+.btn-ghost{
+  background:transparent;color:var(--gold-2);border:1px solid var(--line);
+  box-shadow:none;font-weight:600;font-size:13.5px;padding:12px 24px;
+}
+.btn-ghost:hover{background:rgba(195,155,78,.08);transform:none}
+
+/* caixas */
+.card{background:linear-gradient(165deg,#161a27,#0e1119);
+      border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:26px}
+.card-gold{border-color:var(--line);background:linear-gradient(165deg,#1a1710,#100f0b)}
+.note{background:rgba(195,155,78,.07);border-left:3px solid var(--gold);
+      border-radius:0 10px 10px 0;padding:16px 20px;font-size:14.5px;color:#cfc6b0}
+
+/* listas */
+ul.check{list-style:none;display:grid;gap:11px}
+ul.check li{display:flex;gap:11px;align-items:flex-start;font-size:15px;color:#c8cad6}
+ul.check li::before{
+  content:"";flex:0 0 20px;height:20px;margin-top:2px;border-radius:50%;
+  background:rgba(195,155,78,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c39b4e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/13px no-repeat;
+}
+ul.plain{list-style:none;display:grid;gap:8px}
+ul.plain li{font-size:13.5px;color:var(--muted)}
+
+/* grade de entregáveis */
+.deliver-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.deliver{background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.07);
+         border-radius:13px;padding:18px}
+.deliver .tag{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+              color:var(--gold);font-weight:800;margin-bottom:8px;display:block}
+.deliver h4{font-size:15px;font-weight:700;margin-bottom:5px;color:var(--paper)}
+.deliver p{font-size:12.8px;color:var(--muted);margin:0}
+.deliver .dur{font-size:11px;color:var(--muted-2);margin-top:8px;font-variant-numeric:tabular-nums}
+
+/* player */
+.player-shell{background:linear-gradient(165deg,#161a27,#0b0d14);
+  border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.track{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+.track:last-child{border-bottom:0}
+.track .n{font-family:'Playfair Display',Georgia,serif;font-size:17px;color:var(--gold);
+          min-width:26px;font-weight:600}
+.track .meta{flex:1;min-width:0}
+.track .meta b{display:block;font-size:14.5px;font-weight:600;color:var(--paper)}
+.track .meta span{font-size:11.5px;color:var(--muted)}
+.track audio{height:34px;width:min(230px,42vw)}
+.track .dl{font-size:11px;color:var(--gold-2);text-decoration:none;
+           border:1px solid var(--line);border-radius:5px;padding:6px 10px;white-space:nowrap}
+.track .dl:hover{background:rgba(195,155,78,.12)}
+
+/* preço */
+.price-block{display:flex;align-items:baseline;justify-content:center;gap:14px;flex-wrap:wrap;margin:18px 0}
+.price-old{font-size:20px;color:var(--muted-2);text-decoration:line-through}
+.price-now{font-family:'Playfair Display',Georgia,serif;font-size:clamp(42px,7vw,60px);
+           color:var(--paper);line-height:1}
+.price-note{font-size:12.5px;color:var(--muted);letter-spacing:.05em}
+
+/* selos */
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.badge{font-size:11px;color:var(--muted);border:1px solid rgba(255,255,255,.1);
+       border-radius:40px;padding:7px 14px;letter-spacing:.04em}
+
+/* depoimentos */
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.quote{background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.07);
+       border-radius:13px;padding:20px}
+.quote p{font-size:14px;color:#cfd1dd;font-style:italic;margin-bottom:12px}
+.quote .who{font-size:11.5px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.stars{color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:9px}
+
+/* contador */
+.timer{display:flex;gap:8px;justify-content:center;margin:18px 0}
+.timer div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+           border-radius:8px;padding:9px 13px;min-width:56px;text-align:center}
+.timer b{display:block;font-size:21px;font-variant-numeric:tabular-nums;color:var(--paper)}
+.timer span{font-size:9.5px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+
+/* formulário */
+.form{display:grid;gap:12px;max-width:430px;margin:0 auto}
+.form input{
+  width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+  border-radius:10px;padding:16px 18px;color:var(--paper);font-size:15px;font-family:inherit;
+}
+.form input::placeholder{color:var(--muted-2)}
+.form input:focus{outline:none;border-color:var(--gold);background:rgba(195,155,78,.06)}
+.form small{font-size:11.5px;color:var(--muted-2);text-align:center;line-height:1.5}
+
+/* quiz */
+.q-stage{display:none}
+.q-stage.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.q-bar{height:3px;background:rgba(255,255,255,.09);border-radius:3px;overflow:hidden;margin-bottom:26px}
+.q-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));
+         width:0;transition:width .35s ease;border-radius:3px}
+.q-num{font-size:11px;letter-spacing:.19em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+.q-text{font-family:'Playfair Display',Georgia,serif;font-size:clamp(21px,3.4vw,29px);
+        line-height:1.3;margin-bottom:22px;color:var(--paper)}
+.q-opts{display:grid;gap:10px;max-width:480px;margin:0 auto}
+.q-opt{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);
+       border-radius:11px;padding:16px 20px;color:#cfd1dd;font-size:15px;cursor:pointer;
+       text-align:left;font-family:inherit;transition:all .16s ease;width:100%}
+.q-opt:hover{background:rgba(195,155,78,.1);border-color:var(--line);color:#fff;transform:translateX(3px)}
+
+/* upsell */
+.upsell-hero{background:linear-gradient(180deg,rgba(47,107,79,.14),transparent);padding:22px 0}
+.strike{text-decoration:line-through;color:var(--muted-2)}
+.skip{display:block;text-align:center;font-size:12.5px;color:var(--muted-2);
+      text-decoration:underline;margin-top:18px;cursor:pointer}
+
+/* entrega */
+.mod{background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.07);
+     border-radius:14px;padding:22px;margin-bottom:12px}
+.mod-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.mod-num{flex:0 0 42px;height:42px;border-radius:50%;border:1px solid var(--line);
+         display:grid;place-items:center;font-family:'Playfair Display',Georgia,serif;
+         color:var(--gold);font-size:16px;font-weight:600}
+.mod-head h4{font-size:16.5px;font-weight:700;margin:0;color:var(--paper)}
+.mod-head p{font-size:12px;color:var(--muted);margin:2px 0 0}
+.file{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.file:last-child{border-bottom:0}
+.file .ico{flex:0 0 30px;height:30px;border-radius:7px;display:grid;place-items:center;
+           font-size:9px;font-weight:800;letter-spacing:.03em}
+.file .ico.a{background:rgba(195,155,78,.15);color:var(--gold-2)}
+.file .ico.p{background:rgba(96,110,190,.16);color:#9aa6e8}
+.file b{flex:1;font-size:13.5px;font-weight:600;color:#d6d8e3;min-width:0}
+.file span{font-size:11px;color:var(--muted-2);font-variant-numeric:tabular-nums}
+
+footer{padding:38px 0;border-top:1px solid rgba(255,255,255,.06);font-size:11.5px;
+       color:var(--muted-2);line-height:1.7}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--gold-2)}
+
+@media(max-width:600px){
+  .track{flex-wrap:wrap;gap:9px}
+  .track audio{width:100%;order:3}
+  .track .dl{order:2}
+  .btn{padding:17px 28px;width:100%}
+}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">Order confirmed — <b>your access is ready</b></div>
+
+<section>
+  <div class="wrap center">
+    <div style="width:76px;height:76px;border-radius:50%;background:rgba(47,107,79,.2);
+                border:1px solid rgba(127,195,157,.4);display:grid;place-items:center;margin:0 auto 22px">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7fc39d" stroke-width="2.6"
+           stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div class="eyebrow">Thank you</div>
+    <h1>You're in.</h1>
+    <p class="lead" style="max-width:520px;margin:16px auto 30px">
+      Your six recordings and six guides are on your delivery page. It's there now,
+      and it stays there — bookmark it.
+    </p>
+    <a class="btn" href="delivery.html">Open my delivery page →</a>
+    <p class="dim" style="margin-top:18px">
+      A copy of the link is on its way to your email. Check spam if it hasn't arrived in five minutes.
+    </p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:24px">
+      <div class="eyebrow">Start here, tonight</div>
+      <h2>Do this one thing first</h2>
+    </div>
+    <div class="card" style="max-width:600px;margin:0 auto">
+      <ol style="padding-left:20px;display:grid;gap:12px;font-size:14.5px;color:#c8cad6">
+        <li><b style="color:#fff">Download The Last Wish — Recordings first.</b> Not all six — just track 01.</li>
+        <li><b style="color:#fff">Read the Official Guide before you play it.</b> It's two pages and it
+          changes what happens in the session.</li>
+        <li><b style="color:#fff">Play it once, all the way through, tonight.</b> Headphones. Phone face down.</li>
+        <li><b style="color:#fff">Come back tomorrow.</b> That's the whole instruction.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <p><b>The Last Wish Frequency</b> — six original recordings at 432, 528, 639 and 963 Hz, with 3 Hz between channels. Audible on headphones only.</p>
+  <p style="margin-top:8px">These recordings are an attention practice with sound. They are not a medical treatment, not financial advice, and they do not promise a specific result. If you have a health concern, see a clinician. Results vary from person to person.</p>
+  <p style="margin-top:14px"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="delivery.html">Delivery</a> · <a href="index.html">Start over</a></p>
+  <p style="margin-top:12px;opacity:.6">This site is not a part of the Facebook website or Facebook Inc. FACEBOOK is a trademark of FACEBOOK, Inc. © 2026 Abundant Life Co.</p>
+</div></footer>
+<script>
+// contador persistente de 24h por visitante
+(function(){{
+  var el=document.querySelectorAll('[data-timer]');
+  if(!el.length) return;
+  var k='tlw_deadline', now=Date.now();
+  var d=parseInt(localStorage.getItem(k)||'0',10);
+  if(!d||d<now){{ d=now+24*3600*1000; try{{localStorage.setItem(k,d)}}catch(e){{}} }}
+  function tick(){{
+    var r=Math.max(0,d-Date.now());
+    var h=Math.floor(r/3600000), m=Math.floor(r%3600000/60000), s=Math.floor(r%60000/1000);
+    el.forEach(function(n){{
+      var hh=n.querySelector('[data-h]'), mm=n.querySelector('[data-m]'), ss=n.querySelector('[data-s]');
+      if(hh) hh.textContent=String(h).padStart(2,'0');
+      if(mm) mm.textContent=String(m).padStart(2,'0');
+      if(ss) ss.textContent=String(s).padStart(2,'0');
+    }});
+  }}
+  tick(); setInterval(tick,1000);
+}})();
+// captura de e-mail: passa adiante por query string
+function tlwLead(e){{
+  e.preventDefault();
+  var f=e.target, em=f.querySelector('input[type=email]');
+  if(!em||!em.value.includes('@')){{ em.style.borderColor='#b4453a'; return false; }}
+  var url=new URL(f.dataset.next||'vsl.html',location.href);
+  url.searchParams.set('e',btoa(em.value).replace(/=+$/,''));
+  location.href=url.toString();
+  return false;
+}}
+</script>
+</body></html>
