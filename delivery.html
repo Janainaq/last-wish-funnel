@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your library — The Last Wish Frequency</title>
-<meta name="description" content="Your six recordings and six guides.">
-<meta property="og:title" content="Your library — The Last Wish Frequency">
-<meta property="og:description" content="Your six recordings and six guides.">
-<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -223,276 +220,463 @@ footer a:hover{color:var(--gold-2)}
   .btn{padding:17px 28px;width:100%}
 }
 
+
+/* ---------- barra persistente do player ---------- */
+.nowbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:90;
+  background:rgba(11,13,20,.96);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(195,155,78,.3);
+  transform:translateY(110%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  padding:11px 18px;
+}
+.nowbar.on{transform:none}
+.nowbar-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.nb-play{flex:0 0 40px;height:40px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(180deg,#d8b169,#b8893c);color:#160f05;
+  display:grid;place-items:center}
+.nb-info{flex:1;min-width:0}
+.nb-info b{display:block;font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nb-info span{font-size:10.5px;color:var(--muted)}
+.nb-bar{position:absolute;left:0;top:0;height:2px;background:var(--gold);width:0;transition:width .25s linear}
+.nb-time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nb-close{background:none;border:0;color:var(--muted-2);font-size:19px;cursor:pointer;padding:0 4px;line-height:1}
+
+/* ---------- layout de dois painéis ---------- */
+.shell{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{padding:40px 0 26px;border-bottom:1px solid rgba(255,255,255,.07)}
+.hero h1{font-size:clamp(26px,4vw,38px);margin-bottom:8px}
+.hero .lead{font-size:15.5px;max-width:600px;margin:0}
+.hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px;padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.06)}
+.hero-meta div b{display:block;font-family:'Playfair Display',Georgia,serif;
+  font-size:21px;color:var(--paper)}
+.hero-meta div span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em}
+
+.cols{display:grid;grid-template-columns:1fr 340px;gap:38px;padding:34px 0 90px}
+@media(max-width:900px){.cols{grid-template-columns:1fr;gap:30px}}
+
+/* ---------- lista de faixas ---------- */
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;
+  gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.panel-head h2{font-size:21px;margin:0}
+.panel-head .hint{font-size:11.5px;color:var(--muted-2)}
+
+.trk{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:11px;
+  border:1px solid transparent;transition:all .15s ease;cursor:default}
+.trk:hover{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.07)}
+.trk.active{background:rgba(195,155,78,.1);border-color:rgba(195,155,78,.3)}
+.trk.done .play{background:rgba(47,107,79,.25);border-color:rgba(127,195,157,.5);color:#7fc39d}
+.play{flex:0 0 36px;height:36px;border-radius:50%;cursor:pointer;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  color:var(--gold-2);display:grid;place-items:center;transition:all .15s ease}
+.play:hover{background:rgba(195,155,78,.22);border-color:var(--gold)}
+.trk-meta{flex:1;min-width:0}
+.trk-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.trk-n{font-family:'Playfair Display',Georgia,serif;font-size:12px;color:var(--gold);opacity:.75}
+.trk-top b{font-size:14px;font-weight:600;color:#dcdee8}
+.trk-sub{font-size:11px;color:var(--muted-2);margin-top:2px}
+.tier{font-size:8.5px;letter-spacing:.11em;padding:2px 6px;border-radius:5px;
+  background:rgba(47,107,79,.28);color:#8fd4ae;font-weight:800}
+.trk.locked{opacity:.55}
+.trk.locked:hover{background:rgba(255,255,255,.02);border-color:transparent}
+.trk.locked .play{cursor:not-allowed;color:var(--muted-2)}
+.trk.locked .trk-top b{color:#9a9db0}
+.trk-dl.unlock{flex:0 0 auto;width:auto;height:26px;padding:0 11px;font-size:10.5px;
+  font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  background:rgba(195,155,78,.16);border:1px solid var(--line);color:var(--gold-2);
+  border-radius:6px;display:inline-flex;align-items:center}
+.trk-dl.unlock:hover{background:rgba(195,155,78,.3)}
+.trk-dl{flex:0 0 30px;height:30px;border-radius:7px;display:grid;place-items:center;
+  color:var(--muted-2);text-decoration:none;border:1px solid transparent}
+.trk-dl:hover{color:var(--gold-2);background:rgba(195,155,78,.14);border-color:var(--line)}
+
+/* ---------- documentos ---------- */
+.doc{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:11px;
+  text-decoration:none;border:1px solid transparent;transition:all .15s ease}
+.doc:hover{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+.doc-ico{flex:0 0 36px;height:42px;border-radius:6px;background:rgba(96,110,190,.16);
+  color:#9aa6e8;display:grid;place-items:center;font-size:8.5px;font-weight:800;letter-spacing:.04em}
+.doc-body{flex:1;min-width:0}
+.doc-body b{display:block;font-size:13.5px;color:#dcdee8;font-weight:600}
+.doc-body span{font-size:11px;color:var(--muted-2);display:block;margin-top:2px;line-height:1.4}
+.doc-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;
+  font-size:10px;color:var(--muted-2);white-space:nowrap}
+
+/* ---------- coluna lateral ---------- */
+.side-card{background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.075);
+  border-radius:14px;padding:20px;margin-bottom:14px}
+.side-card h3{font-size:13px;text-transform:uppercase;letter-spacing:.11em;
+  color:var(--gold);margin-bottom:12px;font-weight:800}
+.side-card p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.steps{counter-reset:s;list-style:none;display:grid;gap:11px}
+.steps li{counter-increment:s;position:relative;padding-left:31px;
+  font-size:12.8px;color:#c0c3d0;line-height:1.5}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;
+  width:20px;height:20px;border-radius:50%;
+  background:rgba(195,155,78,.16);color:var(--gold-2);display:grid;place-items:center;
+  font-size:10px;font-weight:800}
+.prog-ring{display:flex;align-items:center;gap:14px}
+.ring{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--gold) 0deg, rgba(255,255,255,.08) 0deg);
+  position:relative;flex:0 0 52px}
+.ring::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#0f121a}
+.ring b{position:relative;z-index:1;font-size:12px;color:var(--paper);font-variant-numeric:tabular-nums}
+.prog-txt b{display:block;font-size:13px;color:#dcdee8}
+.prog-txt span{font-size:11px;color:var(--muted-2)}
+
+@media(max-width:520px){
+  .hero{padding:28px 0 20px}
+  .cols{padding:24px 0 100px}
+  .doc-meta{display:none}
+  .nb-time{display:none}
+}
 </style>
 </head>
 <body>
 
-<div class="topbar"><b>Your library</b> — bookmark this page</div>
+<!-- barra do player -->
+<div class="nowbar" id="nowbar">
+  <div class="nb-bar" id="nbbar"></div>
+  <div class="nowbar-in">
+    <button class="nb-play" id="nbplay" aria-label="Play or pause">
+      <svg viewBox="0 0 24 24" width="16" height="16" id="nbicon" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+    </button>
+    <div class="nb-info"><b id="nbtitle">—</b><span id="nbsub"></span></div>
+    <div class="nb-time" id="nbtime">0:00</div>
+    <button class="nb-close" id="nbclose" aria-label="Close">×</button>
+  </div>
+</div>
+<audio id="player" preload="none"></audio>
 
-<section style="padding-top:40px">
-  <div class="wrap">
-    <div class="eyebrow">Welcome</div>
-    <h1 style="font-size:clamp(27px,4.4vw,40px)">The Last Wish Frequency</h1>
-    <p class="lead" style="margin:14px 0 0;max-width:620px">
-      Six recordings, six guides, one lifetime. Start with track 01 and the Official Guide —
-      everything else can wait until you've done that once.
-    </p>
-    <div class="badges" style="justify-content:flex-start;margin-top:18px">
-      <span class="badge">1h55 of audio</span>
-      <span class="badge">45 pages</span>
-      <span class="badge">Headphones required</span>
+<div class="shell">
+  <div class="hero">
+    <div class="eyebrow">Your library · bookmark this page</div>
+    <h1>Welcome. You're all set.</h1>
+    <p class="lead">Nine recordings, seven guides, yours for good. Start with track 01 and the
+      Official Guide — everything else can wait until you've done that once.</p>
+    <div class="hero-meta">
+      <div><b>2h 55</b><span>of audio</span></div>
+      <div><b>72</b><span>pages of guides</span></div>
+      <div><b>9</b><span>recordings</span></div>
+      <div><b>Lifetime</b><span>access</span></div>
     </div>
   </div>
-</section>
 
-<section class="alt" style="padding-top:0">
-  <div class="wrap" style="padding-top:44px">
-    <div class="eyebrow">The audio</div>
-    <h2 style="margin-bottom:6px">Press play, or download</h2>
-    <p class="dim" style="margin-bottom:18px">Uncompressed stereo · 3 Hz binaural · use headphones</p>
-    <div class="player-shell">
-      
-        <div class="track">
-          <div class="n">01</div>
-          <div class="meta"><b>The Last Wish — Recordings</b><span>432 Hz / 435 Hz · 30 min</span></div>
-          <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/01-last-wish-recordings.mp3"></audio>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/01-last-wish-recordings.mp3" download>MP3</a>
+  <div class="cols">
+    <div>
+      <div class="panel-head">
+        <h2 class="serif">The recordings</h2>
+        <span class="hint">Headphones · track 01 is where most people start</span>
+      </div>
+      <div id="trklist">
+      <div class="trk" data-file="01-last-wish-recordings" data-sec="1800">
+        <button class="play" aria-label="Play The Last Wish — Recordings">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <div class="trk-meta">
+          <div class="trk-top"><span class="trk-n">01</span><b>The Last Wish — Recordings</b></div>
+          <div class="trk-sub">432 → 435 Hz · 30 min</div>
         </div>
-        <div class="track">
-          <div class="n">02</div>
-          <div class="meta"><b>Blessings of Wealth</b><span>528 Hz / 531 Hz · 20 min</span></div>
-          <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/02-wealth-guided-prayer.mp3"></audio>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/02-wealth-guided-prayer.mp3" download>MP3</a>
+        <a class="trk-dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/01-last-wish-recordings.mp3" download title="Download MP3">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </div>
+      <div class="trk" data-file="02-wealth-guided-prayer" data-sec="1200">
+        <button class="play" aria-label="Play Blessings of Wealth">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <div class="trk-meta">
+          <div class="trk-top"><span class="trk-n">02</span><b>Blessings of Wealth</b></div>
+          <div class="trk-sub">528 → 531 Hz · 20 min</div>
         </div>
-        <div class="track">
-          <div class="n">03</div>
-          <div class="meta"><b>Sacred Love</b><span>639 Hz / 642 Hz · 20 min</span></div>
-          <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/03-sacred-love-guided-prayer.mp3"></audio>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/03-sacred-love-guided-prayer.mp3" download>MP3</a>
+        <a class="trk-dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/02-wealth-guided-prayer.mp3" download title="Download MP3">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </div>
+      <div class="trk" data-file="03-sacred-love-guided-prayer" data-sec="1200">
+        <button class="play" aria-label="Play Sacred Love">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <div class="trk-meta">
+          <div class="trk-top"><span class="trk-n">03</span><b>Sacred Love</b></div>
+          <div class="trk-sub">639 → 642 Hz · 20 min</div>
         </div>
-        <div class="track">
-          <div class="n">04</div>
-          <div class="meta"><b>Divine Healing</b><span>528 Hz / 531 Hz · 20 min</span></div>
-          <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/04-divine-healing-guided.mp3"></audio>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/04-divine-healing-guided.mp3" download>MP3</a>
+        <a class="trk-dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/03-sacred-love-guided-prayer.mp3" download title="Download MP3">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </div>
+      <div class="trk" data-file="04-divine-healing-guided" data-sec="1200">
+        <button class="play" aria-label="Play Divine Healing">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <div class="trk-meta">
+          <div class="trk-top"><span class="trk-n">04</span><b>Divine Healing</b></div>
+          <div class="trk-sub">528 → 531 Hz · 20 min</div>
         </div>
-        <div class="track">
-          <div class="n">05</div>
-          <div class="meta"><b>Deep Clarity</b><span>963 Hz / 966 Hz · 15 min</span></div>
-          <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/05-pineal-decalcification.mp3"></audio>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/05-pineal-decalcification.mp3" download>MP3</a>
+        <a class="trk-dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/04-divine-healing-guided.mp3" download title="Download MP3">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </div>
+      <div class="trk" data-file="05-pineal-decalcification" data-sec="900">
+        <button class="play" aria-label="Play Deep Clarity">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <div class="trk-meta">
+          <div class="trk-top"><span class="trk-n">05</span><b>Deep Clarity</b></div>
+          <div class="trk-sub">963 → 966 Hz · 15 min</div>
         </div>
-        <div class="track">
-          <div class="n">06</div>
-          <div class="meta"><b>7-Day Miracle — Session</b><span>432 Hz / 435 Hz · 10 min</span></div>
-          <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/06-seven-day-method-session.mp3"></audio>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/06-seven-day-method-session.mp3" download>MP3</a>
+        <a class="trk-dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/05-pineal-decalcification.mp3" download title="Download MP3">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </div>
+      <div class="trk" data-file="06-seven-day-method-session" data-sec="600">
+        <button class="play" aria-label="Play 7-Day Miracle — Session">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <div class="trk-meta">
+          <div class="trk-top"><span class="trk-n">06</span><b>7-Day Miracle — Session</b></div>
+          <div class="trk-sub">432 → 435 Hz · 10 min</div>
         </div>
-    </div>
-    <p class="dim">Downloads are yours forever. There's no expiry and no login.</p>
-  </div>
-</section>
+        <a class="trk-dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/06-seven-day-method-session.mp3" download title="Download MP3">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </div>
+      <div class="trk locked" data-file="morning-reset" data-sec="1200">
+        <button class="play" aria-label="Locked" disabled>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </button>
+        <div class="trk-meta">
+          <div class="trk-top"><span class="trk-n">07</span><b>Morning Reset</b><span class="tier">UPGRADE</span></div>
+          <div class="trk-sub">432 → 435 Hz · 20 min — included in The Complete Practice</div>
+        </div>
+        <a class="trk-dl unlock" href="upsell-1.html" title="Unlock">Unlock</a>
+      </div>
+      <div class="trk locked" data-file="evening-release" data-sec="1200">
+        <button class="play" aria-label="Locked" disabled>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </button>
+        <div class="trk-meta">
+          <div class="trk-top"><span class="trk-n">08</span><b>Evening Release</b><span class="tier">UPGRADE</span></div>
+          <div class="trk-sub">528 → 531 Hz · 20 min — included in The Complete Practice</div>
+        </div>
+        <a class="trk-dl unlock" href="upsell-1.html" title="Unlock">Unlock</a>
+      </div>
+      <div class="trk locked" data-file="deep-rest" data-sec="3600">
+        <button class="play" aria-label="Locked" disabled>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </button>
+        <div class="trk-meta">
+          <div class="trk-top"><span class="trk-n">09</span><b>Deep Rest</b><span class="tier">UPGRADE</span></div>
+          <div class="trk-sub">432 → 435 Hz · 60 min — included in The Complete Practice</div>
+        </div>
+        <a class="trk-dl unlock" href="upsell-1.html" title="Unlock">Unlock</a>
+      </div>
+      </div>
 
-<section>
-  <div class="wrap">
-    <div class="eyebrow">The guides</div>
-    <h2 style="margin-bottom:6px">Six PDFs</h2>
-    <p class="dim" style="margin-bottom:18px">In the order you should read them</p>
-    
-    <div class="mod">
-      <div class="mod-head">
-        <div class="mod-num">1</div>
-        <div><h4>Start here</h4><p>Read this before you play anything</p></div>
+      <div class="panel-head" style="margin-top:34px">
+        <h2 class="serif">The guides</h2>
+        <span class="hint">Read in this order</span>
       </div>
-      
-        <div class="file">
-          <div class="ico p">PDF</div>
-          <b>Official Guide — how to use the recordings</b>
-          <span>2 pages</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/files/01-the-last-wish-official-guide.pdf" download>Download</a>
+      <div>
+      <a class="doc" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/files/01-the-last-wish-official-guide.pdf" download>
+        <div class="doc-ico">PDF</div>
+        <div class="doc-body">
+          <b>The Last Wish — Official Guide</b>
+          <span>Read before your first session. It changes what happens in it.</span>
         </div>
-        <div class="file">
-          <div class="ico a">MP3</div>
-          <b>The Last Wish — Recordings</b>
-          <span>30:00</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/01-last-wish-recordings.mp3" download>Download</a>
-        </div>
-    </div>
-    <div class="mod">
-      <div class="mod-head">
-        <div class="mod-num">2</div>
-        <div><h4>Clarity</h4><p>Nine days for a crowded head</p></div>
-      </div>
-      
-        <div class="file">
-          <div class="ico p">PDF</div>
+        <div class="doc-meta"><span>2 pages</span><span>6 KB</span></div>
+      </a>
+      <a class="doc" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/files/02-clarity-protocol.pdf" download>
+        <div class="doc-ico">PDF</div>
+        <div class="doc-body">
           <b>The Clarity Protocol</b>
-          <span>3 pages</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/files/02-clarity-protocol.pdf" download>Download</a>
+          <span>Nine days in three phases for a crowded head.</span>
         </div>
-        <div class="file">
-          <div class="ico a">MP3</div>
-          <b>Deep Clarity</b>
-          <span>15:00</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/05-pineal-decalcification.mp3" download>Download</a>
-        </div>
-    </div>
-    <div class="mod">
-      <div class="mod-head">
-        <div class="mod-num">3</div>
-        <div><h4>Scripts</h4><p>Twelve readings, one a day</p></div>
-      </div>
-      
-        <div class="file">
-          <div class="ico p">PDF</div>
+        <div class="doc-meta"><span>3 pages</span><span>6 KB</span></div>
+      </a>
+      <a class="doc" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/files/03-the-wealth-scripts.pdf" download>
+        <div class="doc-ico">PDF</div>
+        <div class="doc-body">
           <b>The Wealth Scripts</b>
-          <span>2 pages</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/files/03-the-wealth-scripts.pdf" download>Download</a>
+          <span>Twelve scripts to read aloud, one a day.</span>
         </div>
-    </div>
-    <div class="mod">
-      <div class="mod-head">
-        <div class="mod-num">4</div>
-        <div><h4>Prayers</h4><p>Wealth, love, healing</p></div>
-      </div>
-      
-        <div class="file">
-          <div class="ico p">PDF</div>
+        <div class="doc-meta"><span>2 pages</span><span>5 KB</span></div>
+      </a>
+      <a class="doc" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/files/04-the-five-prayers.pdf" download>
+        <div class="doc-ico">PDF</div>
+        <div class="doc-body">
           <b>The Five Prayers</b>
-          <span>4 pages</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/files/04-the-five-prayers.pdf" download>Download</a>
+          <span>Wealth, love, healing — and the seven-day plan.</span>
         </div>
-        <div class="file">
-          <div class="ico a">MP3</div>
-          <b>Blessings of Wealth</b>
-          <span>20:00</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/02-wealth-guided-prayer.mp3" download>Download</a>
-        </div>
-        <div class="file">
-          <div class="ico a">MP3</div>
-          <b>Sacred Love</b>
-          <span>20:00</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/03-sacred-love-guided-prayer.mp3" download>Download</a>
-        </div>
-        <div class="file">
-          <div class="ico a">MP3</div>
-          <b>Divine Healing</b>
-          <span>20:00</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/04-divine-healing-guided.mp3" download>Download</a>
-        </div>
-    </div>
-    <div class="mod">
-      <div class="mod-head">
-        <div class="mod-num">5</div>
-        <div><h4>The 7-day method</h4><p>One page a day</p></div>
-      </div>
-      
-        <div class="file">
-          <div class="ico p">PDF</div>
+        <div class="doc-meta"><span>4 pages</span><span>7 KB</span></div>
+      </a>
+      <a class="doc" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/files/05-the-seven-day-miracle-method.pdf" download>
+        <div class="doc-ico">PDF</div>
+        <div class="doc-body">
           <b>The 7-Day Miracle Method</b>
-          <span>3 pages</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/files/05-the-seven-day-miracle-method.pdf" download>Download</a>
+          <span>One day per page, twenty minutes a day at most.</span>
         </div>
-        <div class="file">
-          <div class="ico a">MP3</div>
-          <b>7-Day Miracle — Session</b>
-          <span>10:00</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/06-seven-day-method-session.mp3" download>Download</a>
-        </div>
-    </div>
-    <div class="mod">
-      <div class="mod-head">
-        <div class="mod-num">6</div>
-        <div><h4>The journal</h4><p>Thirty days, four lines each</p></div>
-      </div>
-      
-        <div class="file">
-          <div class="ico p">PDF</div>
+        <div class="doc-meta"><span>3 pages</span><span>6 KB</span></div>
+      </a>
+      <a class="doc" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/files/06-the-miracle-journal.pdf" download>
+        <div class="doc-ico">PDF</div>
+        <div class="doc-body">
           <b>The Miracle Journal</b>
-          <span>31 pages</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/files/06-the-miracle-journal.pdf" download>Download</a>
+          <span>Thirty days, four lines each. Made to print.</span>
         </div>
-    </div>
-    <div class="mod">
-      <div class="mod-head">
-        <div class="mod-num">7</div>
-        <div><h4>The complete practice</h4><p>Included in your upgrade</p></div>
-      </div>
-      
-        <div class="file">
-          <div class="ico a">MP3</div>
-          <b>Morning Reset</b>
-          <span>20:00</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/morning-reset.mp3" download>Download</a>
-        </div>
-        <div class="file">
-          <div class="ico a">MP3</div>
-          <b>Evening Release</b>
-          <span>20:00</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/evening-release.mp3" download>Download</a>
-        </div>
-        <div class="file">
-          <div class="ico a">MP3</div>
-          <b>Deep Rest — 60 minutes</b>
-          <span>60:00</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/deep-rest.mp3" download>Download</a>
-        </div>
-        <div class="file">
-          <div class="ico p">PDF</div>
+        <div class="doc-meta"><span>31 pages</span><span>36 KB</span></div>
+      </a>
+      <a class="doc" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/files/07-the-90-day-practice.pdf" download>
+        <div class="doc-ico">PDF</div>
+        <div class="doc-body">
           <b>The 90-Day Practice</b>
-          <span>27 pages</span>
-          <a class="dl" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/files/07-the-90-day-practice.pdf" download>Download</a>
+          <span>Twelve weeks mapped, with the chapter for the four days you'll miss.</span>
         </div>
+        <div class="doc-meta"><span>27 pages</span><span>36 KB</span></div>
+      </a>
+      </div>
     </div>
-  </div>
-</section>
 
-<section class="alt-3">
-  <div class="wrap center">
-    <h2 style="margin-bottom:12px">If you only do one thing</h2>
-    <p class="lead" style="max-width:500px;margin:0 auto 22px">
-      Read the Official Guide (two pages), then play track 01 tonight, all the way through,
-      with your phone face down.
-    </p>
-    <a class="btn" href="https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/01-last-wish-recordings.mp3" download>Download track 01 →</a>
-  </div>
-</section>
+    <aside>
+      <div class="side-card">
+        <h3>Your progress</h3>
+        <div class="prog-ring">
+          <div class="ring" id="ring"><b id="ringpct">0%</b></div>
+          <div class="prog-txt"><b id="heardof">0 of 9 heard</b><span>saved on this device</span></div>
+        </div>
+      </div>
 
-<footer><div class="wrap">
-  <p><b>The Last Wish Frequency</b> — six original recordings at 432, 528, 639 and 963 Hz, with 3 Hz between channels. Audible on headphones only.</p>
-  <p style="margin-top:8px">These recordings are an attention practice with sound. They are not a medical treatment, not financial advice, and they do not promise a specific result. If you have a health concern, see a clinician. Results vary from person to person.</p>
-  <p style="margin-top:14px"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="delivery.html">Delivery</a> · <a href="index.html">Start over</a></p>
-  <p style="margin-top:12px;opacity:.6">This site is not a part of the Facebook website or Facebook Inc. FACEBOOK is a trademark of FACEBOOK, Inc. © 2026 Abundant Life Co.</p>
+      <div class="side-card">
+        <h3>Start here</h3>
+        <ol class="steps">
+          <li>Read the <b>Official Guide</b> (two pages). It's before your first session, not after.</li>
+          <li>Play <b>track 01</b> tonight, all the way through. Phone face down.</li>
+          <li>Come back tomorrow. That's the whole instruction.</li>
+        </ol>
+      </div>
+
+      <div class="side-card">
+        <h3>How this works</h3>
+        <p>Each track plays one frequency in your left ear and one 3&nbsp;Hz higher in your right.
+        The pulse you hear is the difference between them. On speakers the channels mix and the
+        pulse disappears — that's why headphones aren't optional.</p>
+      </div>
+
+      <div class="side-card upcard">
+        <h3>Not in your order</h3>
+        <p style="margin-bottom:12px">Three recordings are part of <b style="color:#dcdee8">The Complete Practice</b>:
+        Morning Reset, Evening Release and the 60-minute Deep Rest — plus the 90-Day guide.</p>
+        <a class="btn btn-sm btn-block" href="upsell-1.html" style="font-size:12.5px;padding:11px 16px">Unlock them — $67</a>
+        <p style="font-size:11px;margin-top:9px;color:var(--muted-2)">Or the guide alone for $19</p>
+      </div>
+
+      <div class="side-card">
+        <h3>Keep this page</h3>
+        <p>There's no login and no expiry. Bookmark it, or save it to your home screen —
+        if you lose it, message <b>support@abundant-life.co</b> with your purchase email and
+        we'll send it again.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer><div class="wrap" style="max-width:1120px">
+  <p><b>The Last Wish Frequency</b> — nine original recordings at 432, 528, 639 and 963 Hz, 3 Hz between channels.</p>
+  <p style="margin-top:8px">These recordings are an attention practice with sound. They are not a medical
+  treatment, not financial advice, and they do not promise a specific result. If you have a health concern, see a clinician.</p>
+  <p style="margin-top:12px"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · support@abundant-life.co</p>
 </div></footer>
+
 <script>
-// contador persistente de 24h por visitante
-(function(){{
-  var el=document.querySelectorAll('[data-timer]');
-  if(!el.length) return;
-  var k='tlw_deadline', now=Date.now();
-  var d=parseInt(localStorage.getItem(k)||'0',10);
-  if(!d||d<now){{ d=now+24*3600*1000; try{{localStorage.setItem(k,d)}}catch(e){{}} }}
-  function tick(){{
-    var r=Math.max(0,d-Date.now());
-    var h=Math.floor(r/3600000), m=Math.floor(r%3600000/60000), s=Math.floor(r%60000/1000);
-    el.forEach(function(n){{
-      var hh=n.querySelector('[data-h]'), mm=n.querySelector('[data-m]'), ss=n.querySelector('[data-s]');
-      if(hh) hh.textContent=String(h).padStart(2,'0');
-      if(mm) mm.textContent=String(m).padStart(2,'0');
-      if(ss) ss.textContent=String(s).padStart(2,'0');
-    }});
-  }}
-  tick(); setInterval(tick,1000);
-}})();
-// captura de e-mail: passa adiante por query string
-function tlwLead(e){{
-  e.preventDefault();
-  var f=e.target, em=f.querySelector('input[type=email]');
-  if(!em||!em.value.includes('@')){{ em.style.borderColor='#b4453a'; return false; }}
-  var url=new URL(f.dataset.next||'vsl.html',location.href);
-  url.searchParams.set('e',btoa(em.value).replace(/=+$/,''));
-  location.href=url.toString();
-  return false;
-}}
+(function(){
+  var TRACKS = [{"n": "01", "t": "The Last Wish — Recordings", "d": "30 min", "hz": "432 → 435 Hz", "desc": "The main recording. Listen once, all the way through, with nothing else playing.", "f": "01-last-wish-recordings", "tier": "base", "mb": 34.3, "sec": 1800}, {"n": "02", "t": "Blessings of Wealth", "d": "20 min", "hz": "528 → 531 Hz", "desc": "A morning session, before you open email or messages.", "f": "02-wealth-guided-prayer", "tier": "base", "mb": 22.9, "sec": 1200}, {"n": "03", "t": "Sacred Love", "d": "20 min", "hz": "639 → 642 Hz", "desc": "For calling in a partner, or deepening the one you have.", "f": "03-sacred-love-guided-prayer", "tier": "base", "mb": 22.9, "sec": 1200}, {"n": "04", "t": "Divine Healing", "d": "20 min", "hz": "528 → 531 Hz", "desc": "For rest. Deliberately short — use it when you're too tired for a long practice.", "f": "04-divine-healing-guided", "tier": "base", "mb": 22.9, "sec": 1200}, {"n": "05", "t": "Deep Clarity", "d": "15 min", "hz": "963 → 966 Hz", "desc": "Midday, when your head is full.", "f": "05-pineal-decalcification", "tier": "base", "mb": 17.2, "sec": 900}, {"n": "06", "t": "7-Day Miracle — Session", "d": "10 min", "hz": "432 → 435 Hz", "desc": "The short one. For the days you'd otherwise skip.", "f": "06-seven-day-method-session", "tier": "base", "mb": 11.4, "sec": 600}, {"n": "07", "t": "Morning Reset", "d": "20 min", "hz": "432 → 435 Hz", "desc": "The first ten minutes of the day. Highest-leverage track in the set.", "f": "morning-reset", "tier": "up", "mb": 22.9, "sec": 1200}, {"n": "08", "t": "Evening Release", "d": "20 min", "hz": "528 → 531 Hz", "desc": "The last ten minutes. Put the day down before it follows you to bed.", "f": "evening-release", "tier": "up", "mb": 22.9, "sec": 1200}, {"n": "09", "t": "Deep Rest", "d": "60 min", "hz": "432 → 435 Hz", "desc": "One unbroken hour. For sleep that doesn't need you awake for it.", "f": "deep-rest", "tier": "up", "mb": 68.7, "sec": 3600}];
+  var KEY = 'tlw_heard_v1';
+  var heard = {};
+  try { heard = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { heard = {}; }
+
+  var player = document.getElementById('player');
+  var bar = document.getElementById('nowbar');
+  var bt = document.getElementById('nbtitle'), bs = document.getElementById('nbsub');
+  var bbar = document.getElementById('nbbar'), btime = document.getElementById('nbtime');
+  var bicon = document.getElementById('nbicon');
+  var current = null;
+
+  function fmt(s){
+    s = Math.floor(s || 0);
+    return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+  }
+
+  function pintar(){
+    var n = 0;
+    for (var k in heard) if (heard[k]) n++;
+    var abertas = TRACKS.filter(function(x){ return x.tier === 'base'; }).length;
+    var pct = Math.round(n / abertas * 100);
+    document.getElementById('ringpct').textContent = pct + '%';
+    document.getElementById('heardof').textContent = n + ' of ' + abertas + ' heard';
+    document.getElementById('ring').style.background =
+      'conic-gradient(var(--gold) ' + (pct*3.6) + 'deg, rgba(255,255,255,.08) 0deg)';
+  }
+
+  function marcar(arquivo, feito){
+    heard[arquivo] = feito;
+    try { localStorage.setItem(KEY, JSON.stringify(heard)); } catch(e) {}
+    var el = document.querySelector('.trk[data-file="' + arquivo + '"]');
+    if (el) el.classList.toggle('done', !!feito);
+    pintar();
+  }
+
+  function tocar(el){
+    var f = el.dataset.file;
+    var t = TRACKS.filter(function(x){ return x.f === f; })[0];
+    if (!t) return;
+    if (current === f) {
+      if (player.paused) { player.play(); } else { player.pause(); }
+      return;
+    }
+    current = f;
+    player.src = 'https://cdn.jsdelivr.net/gh/Janainaq/last-wish-funnel@main/audio/' + f + '.mp3';
+    player.play().catch(function(){});
+    document.querySelectorAll('.trk').forEach(function(x){ x.classList.remove('active'); });
+    el.classList.add('active');
+    bt.textContent = t.t;
+    bs.textContent = t.hz + ' · ' + t.d;
+    bar.classList.add('on');
+    marcar(f, true);
+  }
+
+  document.querySelectorAll('.trk').forEach(function(el){
+    el.querySelector('.play').addEventListener('click', function(){ tocar(el); });
+    el.addEventListener('dblclick', function(){ tocar(el); });
+    var dl = el.querySelector('.trk-dl');
+    if (dl) dl.addEventListener('click', function(){ marcar(el.dataset.file, true); });
+  });
+
+  function iconPlay(){ bicon.innerHTML = '<path d="M8 5v14l11-7z"/>'; }
+  function iconPause(){ bicon.innerHTML = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'; }
+
+  player.addEventListener('play', iconPause);
+  player.addEventListener('pause', iconPlay);
+  player.addEventListener('ended', function(){ iconPlay(); marcar(current, true); });
+  player.addEventListener('timeupdate', function(){
+    var d = player.duration || 0;
+    if (d) {
+      bbar.style.width = (player.currentTime / d * 100) + '%';
+      btime.textContent = fmt(player.currentTime) + ' / ' + fmt(d);
+    }
+  });
+  document.getElementById('nbplay').addEventListener('click', function(){
+    if (player.paused) player.play().catch(function(){}); else player.pause();
+  });
+  document.getElementById('nbclose').addEventListener('click', function(){
+    player.pause(); bar.classList.remove('on');
+  });
+
+  // pinta o estado salvo
+  for (var k in heard) if (heard[k]) {
+    var el = document.querySelector('.trk[data-file="' + k + '"]');
+    if (el) el.classList.add('done');
+  }
+  pintar();
+})();
 </script>
 </body></html>
